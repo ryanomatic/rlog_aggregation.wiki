@@ -1,0 +1,30 @@
+To train a NNLC model, we need to collect and aggregate rlogs.
+
+# Setup
+### For the 4th gen sienna, we will standardize on a fork, driving model, and NNLC setting (which should default correctly)
+* Fork: Sunnypilot - staging-c3-new
+* Driving Model - TR7 (Tomb Raider 7)
+* NNLC Settings - On (Should default to a Rav4 model)
+
+# Generating Rlogs
+#### Be safe. Follow the guidelines only if it safe!
+* The best kind of driving is where the turn reaches and/or gets to the limit of the torque where it alerts you to take control.
+* When driving, make sure to fully steer/drive and do not put light pressure to 'help' it steer as it may not be detected and can ruin the model training.
+* One way to do this is to use 'MADS' where you're controlling the throttle/brakes and you're letting SunnyPilot control steering. Use your speed to get it to the limit but still staying in the turn (ideally).
+* We need logs of all speeds (high, medium, low) and variations (tight, wide, hairpin, ...) and direction (left, right).
+
+# Retrieving Rlogs
+### We will retrieve rlogs directly from the device. In order to do this, the device must be connected to wifi and be configured to connect via SSH which involves setting up keys.
+* Set up SSH and connect to your device via your computer - [Follow this guide at step 4b-1-1 and 4b-1-2](https://github.com/optskug/docs/blob/19c61098eac496ded2fb1cacb732be6671c38c69/README.md#step-4b-run-the-exploit-using-ssh-manually)
+* Export the files!
+** Method 1: If you understand BASH and Linux and such, then you could use this script. [Link](https://github.com/mmmorks/sunnypilot/blob/staging-merged/tools/tuning/rlog_copy_from_device_then_zip1.sh)
+** Method 2 (Easier IMO): I ported the above script to python and simplified it. It just uses the keys you already saved somewhere on your computer to connect rather than the bash script which makes you find all that.
+*** Link: [https://github.com/ryanomatic/rlog_aggregation/blob/main/download_rlog_files.py](https://github.com/ryanomatic/rlog_aggregation/blob/main/download_rlog_files.py)
+*** Note: If you don't have python installed or not sure how to get it, download 'Thonny' for your OS, install it, then open the .py file linked above and run it with the 'play' button.
+*** Download location should be something like "Downloads / rlogs / comma / [your device id] / *.zst"
+
+# Uploading Rlogs
+### For the Sienna 4th gen training, we're going to dump them all to a shared Google Drive. Refer to the thread in the NNLF forum for a link to that drive. Just drag and drop your files into the rlogs folder.
+
+# Training NNLC
+No idea, we will figure this out once we have enough logs!
